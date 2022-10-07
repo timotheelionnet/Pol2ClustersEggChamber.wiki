@@ -14,9 +14,13 @@ In order to sort out nurse cells nuclei (huge) from follicle cells nuclei (small
 Upon nucleus segmentation, an extra channel is apended to the hyperstack which contains the nuclei masks (each nucleus set to a given value).
 Also geometry and intensity metrics are calculated for each nucleus (intensity computed in each channel).
 
-- Crops each nurse cell nucleus into a small z-stack containing all channels, adding an extra channel at the end containing the nucleus mask. Voxels of the mask channel are set to the value of the nucleus ID. Nuclei stacks are saved in an output folder. 
-Measures the intensity of a all channels and saves it into spreadsheets. 
-- Within each nucleus, segments clusters in the Pol II channel.
+Eventually, each nucleus is cropped into an individual hyperstack for further processing.
+
+**- nucleoplasm segmentation**
+within each nucleus, the intensity in the Pol II channel is thresholded using the automated threshold at each z-slice. Nucleoplasm segmentation helps get a better background subtraction in the Pol II channel to detect the clusters.
+
+**- cluster segmentation **
+
 
 ![parameters entry](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/parametersEntry.jpg)
 
