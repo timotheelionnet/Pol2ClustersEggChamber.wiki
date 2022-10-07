@@ -2,9 +2,15 @@ Welcome to the Pol2ClustersEggChamber wiki!
 
 # Fiji macro
 
+## Pre-requisite:
+The macro runs some functions from the plugin MorpholibJ, which needs to be pre-installed. See instructions there.
+
 ## what the macro does: 
+The macro processes the active window. Make sure to open your data hyperstack and have it the active window when launching the macro. 
+
 from an input hyperstack containing a cropped egg chamber, the macro segments nurse cells nuclei (based on DAPI signal), then individual clusters within each nucleus (based on Pol II signal), and finally computes statistics on clusters. 
-It then saves analysis results and processed stacks in a dedicated output folder.
+
+After entering the parameters in the dialog (see below), the user is asked to choose an output folder where processed images and analysis tables will be stored. 
 
 ### in more detail: 
 **- nucleus segmentation**
@@ -26,6 +32,16 @@ from a cropped nucleus hypertack containing a channel with Pol II data (pol2chan
 3) detect clusters as regions where intensity is threshF times the std of the intensity of the background-corrected image. 
 #2) and #3) are performed slice by slice to account for loss of signal with increasing depth (detectClusters function).
 
+**- ouput ** 
+At the end of the macro, the following images are generated in Fiji:
+- firstSegResult: single channel z-stack. this itnermediate shows the outcome of the first nucleus segmentation tasks (before non-nurse cell nuclei are excluded)
+- mergedSegmentation: hyper stack that contains the input stack with the final nucleus segmentation appended as an extra color channel. It should display the correctly segmented nurse cells.
+- one cropped hyperstack per nucleus (nuc1_masks.tif, nuc2masks.tif, etc) which stores the original data hyperstacked cropped around the nucleus of interest, plus three extra channels in the following order: one storing the nucleus mask (value is zero outside of nucleus and the nucleus index inside the nucleus, i.e. 1 for nucleus 1, 2 for nucleus 2, etc); one storing the nucleoplasm mask (value 0 outside of nucleoplasm, 255 within); one storing the clusters mask (value 0 outside of the clusters, pixels within each individual cluster are assigned a value equal to the index of the cluster, 1,2, etc; clusters are numbered from 1 for each nucleus).
+- one cropped hyperstack per nucleus (nuc1_masks_plasmCorr.tif, nuc2masks_plasmCorr.tif, etc) which is identical to the previous hyper stack, except that in each original channel the average value of the channel in the nucleoplasm is subtracted slice-wise. For instance, in nuc1_masks_plasmCorr.tif the intensity of pixels in channel 3 slice 5 is equal to the intensity of the same pixels from nuc1_masks.tif, minus the average value of nucleoplasm pixels in channel 3 slice 5 (Averages are computed separately for each z-slice).
+
+The nuc<I>_masks.tif and nuc<I>_masks_plasmCorr.tif files are saved in the output folder chosen by the user, in a subfolder called tifFIJI.
+
+The macro creates another subfolder called csvFIJI which contains the following:
 ![parameters entry](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/parametersEntry.jpg)
 
 ## Parameters:
