@@ -17,10 +17,14 @@ Also geometry and intensity metrics are calculated for each nucleus (intensity c
 Eventually, each nucleus is cropped into an individual hyperstack for further processing.
 
 **- nucleoplasm segmentation**
-within each nucleus, the intensity in the Pol II channel is thresholded using the automated threshold at each z-slice. Nucleoplasm segmentation helps get a better background subtraction in the Pol II channel to detect the clusters.
+within each nucleus, the intensity in the Pol II channel is thresholded using the automated threshold at each z-slice. Nucleoplasm segmentation helps get a better background subtraction in the Pol II channel to detect the clusters (segmentNucleoplasm function).
 
 **- cluster segmentation **
-
+from a cropped nucleus hypertack containing a channel with Pol II data (pol2channel), the macro detects Pol II clusters as follows:
+1) filter out salt and pepper noise in Pol II channel (median filtering with radius MedFiltRadiusCluster)
+2) subtract the nucleoplasm background from the filtered Pol II channel (this requires a stack holding a mask of the nucleoplasm as an input)
+3) detect clusters as regions where intensity is threshF times the std of the intensity of the background-corrected image. 
+#2) and #3) are performed slice by slice to account for loss of signal with increasing depth (detectClusters function).
 
 ![parameters entry](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/parametersEntry.jpg)
 
