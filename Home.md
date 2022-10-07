@@ -2,7 +2,7 @@ Welcome to the Pol2ClustersEggChamber wiki!
 
 # Fiji macro
 
-## **what the macro does: **
+## what the macro does: 
 from an input hyperstack containing a cropped egg chamber, the macro segments nurse cells nuclei (based on DAPI signal), then individual clusters within each nucleus (based on Pol II signal), and finally computes statistics on clusters. 
 It then saves analysis results and processed stacks in a dedicated output folder.
 
@@ -13,7 +13,7 @@ Measures the intensity of a all channels and saves it into spreadsheets.
 
 ![parameters entry](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/parametersEntry.jpg)
 
-## **Parameters:**
+## Parameters:
 - Hoechst color channel: index of the hyperstack color channel holding the nuclear stain used to segment nuclei
 - Whole-nucleus quantification color channel: likely obsolete?
 - max size of small features excluded by bandpass filter to segment nuclei: (suggested value 60) - value in pixels used of the low pass threshold used to segment nuclei.
