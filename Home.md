@@ -12,3 +12,20 @@ in more detail:
 Measures the intensity of a all channels and saves it into spreadsheets. 
 
 ![parameters entry](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/parametersEntry.jpg)
+
+Parameters:
+- Hoechst color channel: index of the hyperstack color channel holding the nuclear stain used to segment nuclei
+- Whole-nucleus quantification color channel: likely obsolete?
+- max size of small features excluded by bandpass filter to segment nuclei: (suggested value 60) - value in pixels used of the low pass threshold used to segment nuclei.
+- min size of large features excluded by bandpass filter to segment nuclei: (suggested value 2000) - value in pixels used of the high pass threshold used to segment nuclei.
+- padding in pixels around cropped nuclei: (suggested value 1) - the macro generates cropped hyperstack around each nucleus individually and add an adjustable padding around it.
+- number of candidate nuclei to vet: (suggested value 20) - when segmenting nuclei, the macro looks for the largest 20 objects (likely nuerse cell nuclei) and then uses a shape criterion to filter out segmentation errors.
+- maximum surface to volume ratio of nuclei: (suggested value 1.2) - filter used to ensure selected nuclei are approximately round, which weeds out segmentation errors.
+- maximum number of segmented nuclei to retain: (suggested value 15) - maximum number of nuclei to be analyzed for clusters.
+
+- PolII color channel: index of the hyperstack channel holding the Pol II stain used to detect clusters
+- Threshold Factor used to detect clusters: (suggested value 5.5) intensity threshold (relative to the SD of Pol II intensity in the nucleoplasm) used to threshold clusters.
+- radius of Median filter to smooth Pol II signal: (suggested value 2) radius of smoothing used to threshold Pol II clusters from the nucleoplasm
+- radius of Median filter to generate background image: (suggested value 50) radius of smoothing used to subtract nucleoplasm background 
+
+Tested with z-stacks of ~500x500x100 voxels with voxel size of 130 nm x 130 nm x 300 nm.
