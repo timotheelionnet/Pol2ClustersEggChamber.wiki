@@ -8,3 +8,5 @@ you will be prompted to pick:
 (1) your input folder - this is where the data is stored. Z stacks should be grouped by condition.
 
 (2) the output folder - the output where the egg chamber masks will be stored
+# circle egg chambers manually
+![egg chamber tracing prompt](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/prompt.jpg)
