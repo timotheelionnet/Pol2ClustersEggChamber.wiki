@@ -4,5 +4,7 @@ This is important to compare each egg chambers at equal stages.
 This is done using the Fiji Macro `batchSaveEggChamberROIs.ijm`.
 # launch the Macro
 you will be prompted to pick: 
+
 (1) your input folder - this is where the data is stored. Z stacks should be grouped by condition.
+
 (2) the output folder - the output where the egg chamber masks will be stored
