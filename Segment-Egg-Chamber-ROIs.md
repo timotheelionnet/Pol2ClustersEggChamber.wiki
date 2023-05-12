@@ -34,4 +34,18 @@ Start tracing the outline of individual egg chambers manually using the Freehand
 
 (5) Click ok. This will save the 2D masks in a dedicated subfolder of your output directory. Then the next z-stack of your data set will load and you can trace it just like the first one.
 
+# Saved data
+The script creates a subfolder in the output for each image of the data set, mirroring the input folder arborescence.
+In the subfolder created for each image, you will find a sub-subfolder called `eggChamberSEG/`:
+
+![eggchamberSEG subfolder](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%207.01.16%20PM.png)
+
+The eggChamberSEG subsubfolder contains 2D images corresponding to each of the egg chambers. Each image is a single mask, with values zero outside of the mask, while the inside pixels are set to the index of the ROI (the order in which you traced it). 
+
+# Scoring the development stage
+
+The folder also contains a text file called `eggChamberStages.csv`. This text file is a template for you to enter manually the developmental stage of each egg chamber. You can do this by visually comparing the mask for each of the egg chamber IDs with its z-stack and score the developmental stage visually. Then enter the stage in the second column and save the updated csv file.
+
+![eggChamberstage.csv file](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%207.06.18%20PM.png)
+
 
