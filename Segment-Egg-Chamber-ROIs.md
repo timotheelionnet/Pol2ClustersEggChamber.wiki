@@ -20,7 +20,9 @@ And a prompt will appear.
 ![freehand tracing example](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%206.32.29%20PM.png)
 
 Start tracing the outline of individual egg chambers manually using the Freehand selection tool.
-(1) Trace the outline of one egg chamber.
+(1) Trace the outline of one egg chamber:
+
+![traced egg chamber](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%206.56.23%20PM.png)
 
 (2) Scroll through z to make sure at least 80% of the surface of each egg chamber nucleus falls within the mask. If incorrect, start tracing the egg chamber over. 
 
