@@ -28,6 +28,10 @@ Start tracing the outline of individual egg chambers manually using the Freehand
 
 (3) If correct, save the outline by clicking Cmd+T. (This adds the current ROI to the ROI manager; you can open the ROI manager window if you want to remove some ROIs, but you do not need to have the ROI manager open for the script to do its thing.)
 
-(4) Move on to the next egg chamber. 
+(4) Move on to the next egg chamber, and repeat. After all egg chambers of the z-stack are traced, your window should look something like this:
+
+![all egg chambers traced](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%206.58.04%20PM.png)
+
+(5) Click ok. This will save the 2D masks in a dedicated subfolder of your output directory. Then the next z-stack of your data set will load and you can trace it just like the first one.
 
 
