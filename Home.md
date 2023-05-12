@@ -1,5 +1,12 @@
 Welcome to the Pol2ClustersEggChamber wiki!
 
+# Data Preparation
+make sure your files are organized in a way that the macros will recognize.
+[data preparation directions](https://github.com/timotheelionnet/Pol2ClustersEggChamber/wiki/Data-Preparation)
+
+# Generate 2D masks for each egg chamber in each z-stack
+[macro instructions to generate the 2D egg chamber masks](https://github.com/timotheelionnet/Pol2ClustersEggChamber/wiki/Segment-Egg-Chamber-ROIs)
+
 # Fiji macro
 
 ## Pre-requisite:
