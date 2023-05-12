@@ -13,7 +13,9 @@ The first z-stack of your data set will load:
 
 ![egg chamber tracing prompt](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/prompt.jpg)
 
-And a prompt will appear. **Do not click OK just yet!**  
+And a prompt will appear. 
+
+**Do not click OK just yet!**  
 
 ![freehand tracing example](https://github.com/timotheelionnet/Pol2ClustersEggChamber/blob/main/doc/batchSaveEggChamberROIs/Screen%20Shot%202023-05-12%20at%206.32.29%20PM.png)
 
